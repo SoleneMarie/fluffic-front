@@ -61,6 +61,10 @@ const CardExamples = () => {
           onCreateAccount={() => router.push("/login?mode=signup")}
         />
       </div>
+      <SectionTitle className="mb-2">Largeur entière</SectionTitle>
+      <div className="w-full">
+        <MatchCTACard onClick={() => router.push("/matches")} />
+      </div>
       <SectionTitle className="mb-2">Petites cartes animal</SectionTitle>
       <div className="grid grid-cols-2 min-[550px]:grid-cols-3 md:grid-cols-4 gap-4 items-stretch pb-4">
         <AnimalCard

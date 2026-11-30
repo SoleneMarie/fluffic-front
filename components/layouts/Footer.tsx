@@ -7,8 +7,6 @@ type TFooterNavItem = {
 };
 
 const Footer = () => {
-  console.log("in footers");
-
   const footerNavItems: TFooterNavItem[] = [
     { label: "Mentions légales", redirection: "/legal-notice" },
     { label: "Politique de confidentialité", redirection: "/privacy-policy" },

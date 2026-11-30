@@ -37,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body
-        className={`${notoSans.variable} ${kalam.variable} antialiased  ${longCang.variable} antialiased`}
+        className={`${notoSans.variable} ${kalam.variable} antialiased  ${longCang.variable}`}
       >
         <PageContainer>
           <main className="flex flex-1 flex-col">{children}</main>
