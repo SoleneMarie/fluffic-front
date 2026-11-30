@@ -4,7 +4,7 @@
   /* FONTS */
   --font-sans: var(--font-noto-sans);
   --font-handwritten: var(--font-kalam);
-  --font-logo: var(--font-long-cang);
+  --font-logo: var(--font-caveat);
 }
 
 @theme {
