@@ -2,7 +2,7 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
-import { Kalam, Long_Cang, Noto_Sans } from "next/font/google";
+import { Caveat, Kalam, Noto_Sans } from "next/font/google";
 
 import PageContainer from "@/components/containers/PageContainer";
 import Footer from "@/components/layouts/Footer";
@@ -18,10 +18,10 @@ const kalam = Kalam({
   variable: "--font-kalam",
 });
 
-const longCang = Long_Cang({
+export const caveat = Caveat({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-long-cang",
+  weight: ["400", "700"],
+  variable: "--font-caveat",
 });
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body
-        className={`${notoSans.variable} ${kalam.variable} antialiased  ${longCang.variable}`}
+        className={`${notoSans.variable} ${kalam.variable} ${caveat.variable} antialiased `}
       >
         <PageContainer>
           <main className="flex flex-1 flex-col">{children}</main>
