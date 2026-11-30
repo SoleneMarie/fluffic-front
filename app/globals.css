@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
+@theme inline {
+  /* FONTS */
+  --font-sans: var(--font-noto-sans);
+  --font-handwritten: var(--font-kalam);
+  --font-logo: var(--font-long-cang);
+}
+
 @theme {
+  --breakpoint-xs: 380px;
   /* MAIN */
   --color-separator: #f7ebeb;
   --color-background: #fff9f8;
@@ -42,5 +50,21 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-secondary-very-dark);
+  background-color: var(--color-background);
+}
+
+a,
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+}
+
+button:disabled {
+  cursor: not-allowed;
 }

@@ -1,17 +1,27 @@
-// Page pour écrire : layout global, providers, fonts, metadata, gérer le thème et les langues
-
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+// Layout global, providers, fonts, metadata, gérer le thème et les langues
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+import type { Metadata } from "next";
+import { Kalam, Long_Cang, Noto_Sans } from "next/font/google";
+
+import PageContainer from "@/components/containers/PageContainer";
+import Footer from "@/components/layouts/Footer";
+
+const notoSans = Noto_Sans({
   subsets: ["latin"],
+  variable: "--font-noto-sans",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const kalam = Kalam({
   subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-kalam",
+});
+
+const longCang = Long_Cang({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-long-cang",
 });
 
 export const metadata: Metadata = {
@@ -25,11 +35,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${notoSans.variable} ${kalam.variable} antialiased  ${longCang.variable}`}
       >
-        {children}
+        <PageContainer>
+          <main className="flex flex-1 flex-col">{children}</main>
+          <Footer />
+        </PageContainer>
       </body>
     </html>
   );
