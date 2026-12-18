@@ -1,10 +1,13 @@
 "use client";
 
+import { Suspense } from "react";
+
 import MatchCTACard from "@/components/cards/CTACards/MatchCTACard";
 import MainTitle from "@/components/titles/MainTitle";
 import SectionTitle from "@/components/titles/SectionTitle";
 
-import AnimalsList from "./AnimalsList";
+import AnimalsList from "./components/AnimalsList";
+import AnimalsListSkeleton from "./components/AnimalsListSkeleton";
 
 const Animals = () => {
   const mainSubtitle = "Chaque adoption mérite une belle rencontre...";
@@ -22,7 +25,9 @@ const Animals = () => {
       </div>
 
       <SectionTitle className="my-4">Faites leur connaissance</SectionTitle>
-      <AnimalsList />
+      <Suspense fallback={<AnimalsListSkeleton />}>
+        <AnimalsList />
+      </Suspense>
     </div>
   );
 };

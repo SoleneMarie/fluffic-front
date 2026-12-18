@@ -3,8 +3,9 @@
 import { useSearchParams } from "next/navigation";
 
 import AnimalCard from "@/components/cards/AnimalCards/AnimalCard";
-import AnimalCardSkeleton from "@/components/cards/AnimalCards/AnimalCardSkeleton";
 import { useAnimals } from "@/hooks/animals/useAnimals";
+
+import AnimalsListSkeleton from "./AnimalsListSkeleton";
 
 const AnimalsList = () => {
   const searchParams = useSearchParams();
@@ -14,13 +15,7 @@ const AnimalsList = () => {
   const { data, isLoading, isError } = useAnimals({ page, limit });
 
   if (isLoading) {
-    return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {Array.from({ length: 12 }).map((_, index) => (
-          <AnimalCardSkeleton key={index} size="medium" />
-        ))}
-      </div>
-    );
+    return <AnimalsListSkeleton />;
   }
 
   if (isError) {
