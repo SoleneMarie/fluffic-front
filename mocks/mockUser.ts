@@ -9,6 +9,7 @@ export const mockUser: TUser = {
   description: "Amoureuse des animaux 🐾",
   location: {
     city: "Toulon",
+    postalCode: "83160",
     lat: 43.1242,
     lon: 5.928,
   },

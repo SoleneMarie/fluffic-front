@@ -1,21 +1,23 @@
+import { animalSpeciesLabels } from "@/app/constants/animalLabels";
 import FemaleIcon from "@/components/icons/FemaleIcon";
 import MaleIcon from "@/components/icons/MaleIcon";
+import { AnimalGenders, AnimalSpecies } from "@/enums/animals";
 
 import PinCity from "../components/PinCity";
 
 export type AnimalMainInfosProps = {
   size: "small" | "medium";
   name: string;
-  specie: string;
+  species: AnimalSpecies;
   age: string;
-  gender: "M" | "F";
+  gender: AnimalGenders;
   city?: string;
 };
 
 const AnimalMainInfos = ({
   size = "medium",
   name,
-  specie,
+  species,
   age,
   gender,
   city,
@@ -25,7 +27,7 @@ const AnimalMainInfos = ({
   return (
     <>
       <div
-        className={`flex justify-between items-center ${
+        className={`flex justify-between items-baseline ${
           isSmall ? "flex-col mt-1" : ""
         }`}
       >
@@ -37,14 +39,14 @@ const AnimalMainInfos = ({
           <p
             className={`font-handwritten font-bold text-secondary-very-dark ${
               isSmall
-                ? "text-[14px] @min-[180px]:text-base"
-                : "text-base @min-[400px]:text-lg"
+                ? "text-[16px] @min-[180px]:text-[18px]"
+                : "text-[18px] @min-[400px]:text-[20px]"
             }`}
           >
             {name}
           </p>
 
-          {gender === "M" ? (
+          {gender === AnimalGenders.MALE ? (
             <MaleIcon
               className={
                 isSmall
@@ -73,7 +75,9 @@ const AnimalMainInfos = ({
                 : "text-xs @min-[400px]:text-[15px] text-right mb-1"
             }`}
           >
-            <span className="whitespace-nowrap">{specie}</span>
+            <span className="whitespace-nowrap">
+              {animalSpeciesLabels[species]}
+            </span>
             {" • "}
             <span className="whitespace-nowrap">{age}</span>
           </p>

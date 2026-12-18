@@ -19,6 +19,12 @@ jest.mock("embla-carousel-react", () => ({
   ],
 }));
 
+const mockPhotos = [
+  { url: "/images/chon.png", publicId: "chon" },
+  { url: "/images/refuge-nac.png", publicId: "refuge-nac" },
+  { url: "/images/poupette.png", publicId: "poupette" },
+];
+
 describe("PhotoCarousel", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -40,7 +46,7 @@ describe("PhotoCarousel", () => {
   it("does not display pagination for a single photo", () => {
     render(
       <PhotoCarousel
-        photos={["/images/chon.png"]}
+        photos={[mockPhotos[0]]}
         alt="Chon"
         isFavorite={false}
         onFavoriteClick={() => {}}
@@ -53,11 +59,7 @@ describe("PhotoCarousel", () => {
   it("displays one navigation dot per photo", () => {
     render(
       <PhotoCarousel
-        photos={[
-          "/images/chon.png",
-          "/images/refuge-nac.png",
-          "/images/poupette.png",
-        ]}
+        photos={mockPhotos}
         alt="Chon"
         isFavorite={false}
         onFavoriteClick={() => {}}
@@ -73,11 +75,7 @@ describe("PhotoCarousel", () => {
   it("scrolls to the selected photo when a dot is clicked", () => {
     render(
       <PhotoCarousel
-        photos={[
-          "/images/chon.png",
-          "/images/refuge-nac.png",
-          "/images/poupette.png",
-        ]}
+        photos={mockPhotos}
         alt="Chon"
         isFavorite={false}
         onFavoriteClick={() => {}}

@@ -4,11 +4,12 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useEffect, useState } from "react";
 
 import DotButton from "@/components/buttons/DotButton";
+import { TCloudinaryImage } from "@/types/shared";
 
 import PhotoWithFavorite from "./PhotoWithFavorite";
 
 type PhotoCarouselProps = {
-  photos: string[];
+  photos: TCloudinaryImage[];
   alt: string;
   isFavorite: boolean;
   onFavoriteClick: () => void;
@@ -60,9 +61,15 @@ const PhotoCarousel = ({
       >
         <div className="flex h-full  ">
           {photos.map((photo, index) => (
-            <div key={photo} className="flex-[0_0_100%] min-w-0 h-full">
+            <div
+              key={photo.publicId}
+              className="flex-[0_0_100%] min-w-0 h-full"
+            >
               <PhotoWithFavorite
-                src={photo}
+                src={photo.url.replace(
+                  "/upload/",
+                  "/upload/c_fill,g_auto,w_600,h_400/",
+                )}
                 alt={`${alt} - photo ${index + 1}`}
                 isFavorite={isFavorite}
                 onFavoriteClick={onFavoriteClick}

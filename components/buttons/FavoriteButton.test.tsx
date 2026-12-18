@@ -4,7 +4,7 @@ import FavoriteButton from "./FavoriteButton";
 
 describe("FavoriteButton", () => {
   it("has an accessible label when unselected", () => {
-    render(<FavoriteButton />);
+    render(<FavoriteButton onClick={() => {}} />);
 
     expect(
       screen.getByRole("button", { name: "Ajouter aux favoris" }),
@@ -12,7 +12,7 @@ describe("FavoriteButton", () => {
   });
 
   it("has an accessible label when selected", () => {
-    render(<FavoriteButton isFavorite />);
+    render(<FavoriteButton isFavorite onClick={() => {}} />);
 
     expect(
       screen.getByRole("button", { name: "Retirer des favoris" }),
@@ -20,11 +20,11 @@ describe("FavoriteButton", () => {
   });
 
   it("reflects its selected state with aria-pressed", () => {
-    const { rerender } = render(<FavoriteButton />);
+    const { rerender } = render(<FavoriteButton onClick={() => {}} />);
 
     expect(screen.getByRole("button")).toHaveAttribute("aria-pressed", "false");
 
-    rerender(<FavoriteButton isFavorite />);
+    rerender(<FavoriteButton isFavorite onClick={() => {}} />);
 
     expect(screen.getByRole("button")).toHaveAttribute("aria-pressed", "true");
   });

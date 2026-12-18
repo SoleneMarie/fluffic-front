@@ -9,22 +9,25 @@ import SectionTitle from "@/components/titles/SectionTitle";
 const mockAnimal = {
   id: "animal-1",
   name: "Chon",
-  photos: ["/images/chon.png", "/images/refuge-nac.png"],
+  photos: [
+    { url: "/images/chon.png", publicId: "chon" },
+    { url: "/images/refuge-nac.png", publicId: "refuge-nac" },
+  ],
 };
 
 const mockAnimal2 = {
   id: "animal-2",
   name: "Poupette",
-  photos: ["/images/poupette.png"],
+  photos: [{ url: "/images/poupette.png", publicId: "poupette" }],
 };
 
 const mockShelter = {
   id: "shelter-1",
   name: "Refuge NAC",
   photos: [
-    "/images/refuge-nac.png",
-    "/images/chon.png",
-    "/images/poupette.png",
+    { url: "/images/refuge-nac.png", publicId: "refuge-nac" },
+    { url: "/images/chon.png", publicId: "chon" },
+    { url: "/images/poupette.png", publicId: "poupette" },
   ],
 };
 
@@ -46,7 +49,7 @@ const MediaExamples = () => {
       <div className="flex items-end gap-10">
         <div className="w-60 max-w-full aspect-3/2">
           <PhotoWithFavorite
-            src={mockAnimal.photos[0]}
+            src={mockAnimal.photos[0].url}
             alt={mockAnimal.name}
             isFavorite={inFavorites.includes(mockAnimal.id)}
             onFavoriteClick={() => handleFavorites(mockAnimal.id)}
@@ -54,7 +57,7 @@ const MediaExamples = () => {
         </div>
         <div className="w-100 max-w-full aspect-5/3">
           <PhotoWithFavorite
-            src={mockAnimal2.photos[0]}
+            src={mockAnimal2.photos[0].url}
             alt={mockAnimal2.name}
             isFavorite={inFavorites.includes(mockAnimal2.id)}
             onFavoriteClick={() => handleFavorites(mockAnimal2.id)}

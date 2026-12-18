@@ -1,13 +1,14 @@
+import { getAnimalTagLabel } from "@/app/constants/animalLabels";
 import CompatibilityIndicator from "@/components/indicators/CompatibilityIndicator";
 import PhotoCarousel from "@/components/media/PhotoCarousel";
 import ChipTag from "@/components/tags/ChipTag";
-import { Animal } from "@/types/animal";
+import { AnimalListItem } from "@/types/animal";
 
 import AnimalMainInfos from "./AnimalMainInfos";
 
 type AnimalCardProps = {
   size: "small" | "medium";
-  animal: Animal;
+  animal: AnimalListItem;
   isFavorite: boolean;
   onFavoriteClick: () => void;
   onClick: () => void;
@@ -20,8 +21,18 @@ const AnimalCard = ({
   onFavoriteClick,
   onClick,
 }: AnimalCardProps) => {
-  const { name, photos, city, tags, age, compatibilityScore, gender, specie } =
-    animal;
+  const {
+    name,
+    images,
+    location,
+    tags,
+    age,
+    compatibilityScore,
+    gender,
+    species,
+  } = animal;
+
+  const city = location.city;
 
   return (
     <div className="@container w-full h-full">
@@ -34,7 +45,7 @@ const AnimalCard = ({
           className={`${size === "small" ? "aspect-3/2" : "aspect-5/3 mb-1"}`}
         >
           <PhotoCarousel
-            photos={size === "small" ? photos.slice(0, 1) : photos}
+            photos={size === "small" ? images.slice(0, 1) : images}
             alt={name}
             isFavorite={isFavorite}
             onFavoriteClick={onFavoriteClick}
@@ -44,7 +55,7 @@ const AnimalCard = ({
         <AnimalMainInfos
           size={size}
           name={name}
-          specie={specie}
+          species={species}
           age={age}
           gender={gender}
           city={city}
@@ -54,14 +65,14 @@ const AnimalCard = ({
             <div className="flex flex-wrap gap-1.5 items-center mt-2">
               {tags?.map((tag) => (
                 <ChipTag key={tag} size={size}>
-                  {tag}
+                  {getAnimalTagLabel(tag, gender)}
                 </ChipTag>
               ))}
             </div>
             <CompatibilityIndicator
               size="small"
               value={compatibilityScore}
-              className="mt-auto pt-2.5 mb-1"
+              className="mt-auto pt-2.5 -mb-1"
             />
           </>
         )}

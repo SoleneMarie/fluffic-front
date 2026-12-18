@@ -42,18 +42,18 @@ const SideMenu = ({ isOpen, onClose, userId }: SideMenuProps) => {
   const isLoggedIn = Boolean(userId);
 
   const handleLogout = async () => {
-    console.log("Déconnexion de l'utilisateur");
+    alert("Déconnexion de l'utilisateur");
   };
 
   return (
     <div
       data-testid="side-menu-backdrop"
-      className="bg-secondary-very-dark/90 fixed inset-0"
+      className="bg-secondary-very-dark/90 fixed inset-0 z-50"
       onClick={onClose}
     >
       <div
         data-testid="side-menu-panel"
-        className="w-60 sm:w-80 md:w-90 bg-background fixed top-0 right-0 h-full px-3"
+        className="w-60 sm:w-80 md:w-90 bg-background fixed top-0 right-0 h-full px-3 z-10"
         onClick={(event) => event.stopPropagation()}
       >
         <CloseButton onClose={onClose} />
