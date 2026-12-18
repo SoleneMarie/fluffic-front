@@ -8,29 +8,47 @@ import AnimalCardSkeleton from "@/components/cards/AnimalCards/AnimalCardSkeleto
 import LoginCTACard from "@/components/cards/CTACards/LoginCTACard";
 import MatchCTACard from "@/components/cards/CTACards/MatchCTACard";
 import SectionTitle from "@/components/titles/SectionTitle";
-import { Animal } from "@/types/animal";
+import { AnimalGenders, AnimalSpecies, AnimalTags } from "@/enums/animals";
+import { AnimalListItem } from "@/types/animal";
 
-const mockAnimal: Animal = {
+const mockAnimal: AnimalListItem = {
   id: "animal-1",
   name: "Chon",
-  photos: ["/images/chon.png", "/images/refuge-nac.png"],
-  city: "La Valette-du-Var",
-  tags: ["joueur", "câlin", "espiègle"],
-  age: "2 ans et demi",
+  images: [
+    { url: "/images/chon.png", publicId: "chon" },
+    { url: "/images/refuge-nac.png", publicId: "refuge-nac" },
+  ],
+  location: {
+    city: "La Valette-du-Var",
+    postalCode: "83160",
+    lat: 43.1167,
+    lon: 5.9333,
+  },
+  tags: [AnimalTags.PLAYFUL, AnimalTags.GENTLE, AnimalTags.CUDDLY],
+  dateOfBirth: "2020-06-15",
   compatibilityScore: 72,
-  gender: "M",
-  specie: "cochon d'Inde",
+  gender: AnimalGenders.MALE,
+  species: AnimalSpecies.GUINEA_PIG,
 };
 
-const mockAnimal2: Animal = {
+const mockAnimal2: AnimalListItem = {
   id: "animal-2",
   name: "Poupette",
-  photos: ["/images/poupette.png"],
-  city: "Toulon",
-  tags: ["calme", "gourmande", "curieuse"],
-  age: "4 ans",
-  gender: "F",
-  specie: "lapin",
+  images: [
+    { url: "/images/poupette.png", publicId: "poupette" },
+    { url: "/images/refuge-nac.png", publicId: "refuge-nac" },
+  ],
+  location: {
+    city: "Toulon",
+    postalCode: "83000",
+    lat: 43.1242,
+    lon: 5.928,
+  },
+  tags: [AnimalTags.CALM, AnimalTags.GREEDY, AnimalTags.CURIOUS],
+  dateOfBirth: "2022-12-17",
+  compatibilityScore: 85,
+  gender: AnimalGenders.FEMALE,
+  species: AnimalSpecies.RABBIT,
 };
 
 const CardExamples = () => {
@@ -46,7 +64,7 @@ const CardExamples = () => {
   };
 
   const handleClick = (animalId: string) => {
-    console.log(`Animal card clicked: ${animalId}`);
+    alert(`Animal card clicked: ${animalId}`);
   };
 
   return (

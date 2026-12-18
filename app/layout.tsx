@@ -6,6 +6,7 @@ import { Caveat, Kalam, Noto_Sans } from "next/font/google";
 
 import PageContainer from "@/components/containers/PageContainer";
 import Footer from "@/components/layouts/Footer";
+import QueryProvider from "@/components/providers/QueryProvider";
 
 const notoSans = Noto_Sans({
   subsets: ["latin"],
@@ -39,10 +40,12 @@ export default function RootLayout({
       <body
         className={`${notoSans.variable} ${kalam.variable} ${caveat.variable} antialiased `}
       >
-        <PageContainer>
-          <main className="flex flex-1 flex-col">{children}</main>
-          <Footer />
-        </PageContainer>
+        <QueryProvider>
+          <PageContainer>
+            <main className="flex flex-1 flex-col">{children}</main>
+            <Footer />
+          </PageContainer>
+        </QueryProvider>
       </body>
     </html>
   );

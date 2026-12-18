@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 
-import AnimalMainInfos from "./AnimalMainInfos";
-import { AnimalMainInfosProps } from "./AnimalMainInfos";
+import { AnimalGenders, AnimalSpecies } from "@/enums/animals";
+
+import AnimalMainInfos, { AnimalMainInfosProps } from "./AnimalMainInfos";
 
 jest.mock("../../icons/MaleIcon", () => {
   return function MockMaleIcon() {
@@ -19,9 +20,9 @@ describe("AnimalMainInfos", () => {
   const defaultProps: AnimalMainInfosProps = {
     size: "medium",
     name: "Chicotin",
-    specie: "Cochon d'Inde",
+    species: AnimalSpecies.GUINEA_PIG,
     age: "2 ans et demi",
-    gender: "M",
+    gender: AnimalGenders.MALE,
     city: "La Valette-du-Var",
   };
 
@@ -35,14 +36,14 @@ describe("AnimalMainInfos", () => {
   });
 
   it("renders the male icon for a male animal", () => {
-    render(<AnimalMainInfos {...defaultProps} gender="M" />);
+    render(<AnimalMainInfos {...defaultProps} gender={AnimalGenders.MALE} />);
 
     expect(screen.getByTestId("male-icon")).toBeInTheDocument();
     expect(screen.queryByTestId("female-icon")).not.toBeInTheDocument();
   });
 
   it("renders the female icon for a female animal", () => {
-    render(<AnimalMainInfos {...defaultProps} gender="F" />);
+    render(<AnimalMainInfos {...defaultProps} gender={AnimalGenders.FEMALE} />);
 
     expect(screen.getByTestId("female-icon")).toBeInTheDocument();
     expect(screen.queryByTestId("male-icon")).not.toBeInTheDocument();

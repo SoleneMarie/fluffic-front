@@ -18,9 +18,13 @@ const CompatibilityIndicator = ({
 }: CompatibilityIndicatorProps) => {
   const hasCompatibility = value !== undefined;
 
+  const handleLinkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.stopPropagation();
+  };
+
   return (
     <div
-      className={`flex items-center text-compatibility gap-2 ${className ?? ""}`}
+      className={`flex items-center text-compatibility gap-2  ${className ?? ""}`}
     >
       <SparkleIcon className={"w-6 sm:w-7 mb-0.5 -mr-1"} strokeWidth={1} />
 
@@ -40,7 +44,11 @@ const CompatibilityIndicator = ({
       ) : size === "medium" ? (
         <span className="text-nowrap text-[12px] sm:text-sm">
           Faites le{" "}
-          <Link href={QUESTIONNAIRE_HREF} className="font-bold hover:underline">
+          <Link
+            href={QUESTIONNAIRE_HREF}
+            onClick={handleLinkClick}
+            className="font-bold hover:underline"
+          >
             questionnaire
           </Link>{" "}
           et découvrez vos matchs !
@@ -48,6 +56,7 @@ const CompatibilityIndicator = ({
       ) : (
         <Link
           href={QUESTIONNAIRE_HREF}
+          onClick={handleLinkClick}
           className="text-nowrap text-[12px] sm:text-sm font-semibold hover:underline"
         >
           Découvrez votre compatibilité
