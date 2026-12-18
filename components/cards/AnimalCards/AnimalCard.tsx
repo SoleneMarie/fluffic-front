@@ -1,5 +1,4 @@
 import { getAnimalTagLabel } from "@/app/constants/animalLabels";
-import { calculateAnimalAge } from "@/app/utils/animals/calculateAnimalAge";
 import CompatibilityIndicator from "@/components/indicators/CompatibilityIndicator";
 import PhotoCarousel from "@/components/media/PhotoCarousel";
 import ChipTag from "@/components/tags/ChipTag";
@@ -27,15 +26,13 @@ const AnimalCard = ({
     images,
     location,
     tags,
-    dateOfBirth,
+    age,
     compatibilityScore,
     gender,
     species,
   } = animal;
 
   const city = location.city;
-
-  const age = calculateAnimalAge(dateOfBirth);
 
   return (
     <div className="@container w-full h-full">

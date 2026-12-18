@@ -57,7 +57,7 @@ const mockAnimal: Animal = {
     lon: 5.9333,
   },
   tags: [AnimalTags.PLAYFUL, AnimalTags.CUDDLY, AnimalTags.MISCHIEVOUS],
-  dateOfBirth: "2024-06-17",
+  age: "2 ans et 6 mois",
   compatibilityScore: 72,
   gender: AnimalGenders.MALE,
   species: AnimalSpecies.GUINEA_PIG,
@@ -92,12 +92,6 @@ describe("AnimalCard", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.useFakeTimers();
-    jest.setSystemTime(new Date("2026-12-17T12:00:00"));
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
   });
 
   it("displays the animal information", () => {

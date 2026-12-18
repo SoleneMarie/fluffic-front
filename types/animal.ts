@@ -30,7 +30,7 @@ export interface Animal {
   images: TCloudinaryImage[];
   species: AnimalSpecies;
   gender: AnimalGenders;
-  dateOfBirth: string;
+  age: string;
   tags: AnimalTags[];
   vaccinated: boolean;
   sterilized: boolean;
@@ -48,7 +48,7 @@ export interface AnimalListItem {
   images: TCloudinaryImage[];
   species: AnimalSpecies;
   gender: AnimalGenders;
-  dateOfBirth: string;
+  age: string;
   location: TLocation;
   tags: AnimalTags[];
   compatibilityScore?: number;
